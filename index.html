@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Text Adventure Game</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #222;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      .box {
+        background: #333;
+        padding: 20px;
+        width: 380px;
+        text-align: center;
+        border-radius: 8px;
+      }
+      #story {
+        min-height: 80px;
+        margin-bottom: 15px;
+      }
+      button {
+        padding: 10px;
+        width: 45%;
+        margin: 5px;
+        border: none;
+        cursor: pointer;
+        color: white;
+        border-radius: 5px;
+      }
+      .next {
+        background: #4caf50;
+      }
+      .exit {
+        background: #f44336;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h2>🗺️ Adventure Game</h2>
+      <p id="story">Click Next to start the adventure</p>
+
+      <button class="next" onclick="nextStory()">Next</button>
+      <button class="exit" onclick="exitGame()">Exit</button>
+    </div>
+
+    <script>
+      function startGame() {
+        fetch("/start")
+          .then((res) => res.json())
+          .then((data) => {
+            document.getElementById("story").innerText = data.line;
+          });
+      }
+
+      function nextStory() {
+        fetch("/next")
+          .then((res) => res.json())
+          .then((data) => {
+            document.getElementById("story").innerText = data.line;
+          });
+      }
+
+      function exitGame() {
+        fetch("/exit")
+          .then((res) => res.json())
+          .then((data) => {
+            document.getElementById("story").innerText = data.line;
+          });
+      }
+
+      // ✅ start game when page loads
+      startGame();
+    </script>
+  </body>
+</html>
